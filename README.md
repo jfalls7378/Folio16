@@ -5,10 +5,6 @@ Folio16 is a small 16-bit, library-themed register machine. Here it is implement
 (the same pattern as the `DragonBallAssembly` sample). MARS LE then assembles, encodes and runs
 Folio16 programs.
 
-> **Read this first.** The real MARS LE source and its `LanguageLoader` were not available to
-> me. Everything here was tested on stock MARS 4.5 (built from source) with your
-> `CustomAssembly.java` and a small stand-in loader (`standin/`). Folio16Assembly follows the
-> DragonBall sample's pattern, but **run the tests on your real MARS LE** (steps below) before you hand in.
 
 ## What is here
 
@@ -19,17 +15,16 @@ Folio16 programs.
 | `tests/valid`, `tests/assembler`, `tests/runtime` | 50 automated tests (17 valid, 9 assembler errors, 19 runtime errors, 5 examples) |
 | `tools/RunTests.java` | Test runner (works with any way of launching MARS) |
 | `tools/CheckEncodings.java` | Checks that every mask is well formed and overlaps nothing |
-| `results/` | Output of the last run (`test-results.txt`, `example-outputs.txt`) |
-| `docs/` | `DESIGN_NOTES.md`, `DEMO.md`, `PROGRESS_REPORT.md`, `CHECKLIST.md` |
-| `standin/` | The stand-in loader I used for testing (not part of the deliverable language) |
-| `build_and_test.sh` | One-step build, encoding check and test run on the stand-in |
+| `results/` | Output of the last run (`test-results.txt`) |
+| `docs/` | `DESIGN_NOTES.md`
 
 ## Install into MARS LE
 
 1. Copy `Folio16Assembly.java` into `mars/mips/instructions/customlangs/` of your MARS LE source.
 2. Build MARS LE the way its instructions say (this adds the class).
-3. Start MARS LE and choose **Folio16** in the language dropdown.
-4. Open a program from `examples/`, Assemble (F3), Run (F5). Output appears in the Run I/O pane.
+3. Start MARS LE
+4. Open Tools and pick language switcher, choose **Folio16** in the language dropdown.
+5. Open a program from `examples/`, Assemble (F3), Run (F5). Output appears in the Run I/O pane.
    The flags are visible in the register window as **HI** (Zero) and **LO** (Negative);
    the bookmarks B0-B7 are **$t0-$t7**.
 
@@ -74,8 +69,7 @@ Full rules and deviations from the Module 1 spec: `docs/DESIGN_NOTES.md`.
 
 Starter pattern: `DragonBallAssembly.java` and `CustomAssembly.java` (course-provided).
 MARS is by Pete Sanderson and Kenneth Vollmar (Missouri State University). The design and code
-were written with AI assistance (Claude, Anthropic). **Adjust this statement to your course's
-collaboration and AI policy before submitting.**
+were written with AI assistance (Claude, Anthropic).
 
 ## The two demonstration programs (Final project)
 
@@ -85,4 +79,4 @@ collaboration and AI policy before submitting.**
 | `examples/fib_overflow.asm` (Fibonacci until 16-bit wrap) | none | 0 1 1 2 ... 10946 17711 -19168 (24 lines) | identical |
 
 Run one: `java -Dmars.customlang=mars.mips.instructions.customlangs.Folio16Assembly -cp <classes> Mars nc me examples/gcd.asm < examples/gcd.in`
-(or the equivalent launch for your MARS LE). Recorded results: `results/example-outputs.txt`. Demo video: `docs/folio16_demo.mp4`; narration: `docs/DEMO_SCRIPT.md`.
+(or the equivalent launch for your MARS LE). 
